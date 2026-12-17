@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AXIOM Testing | Catch a pricing regression.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check a calculation against a small set of integer examples. See how one changed operator affects the total before you accept a patch."><link rel="canonical" href="https://axiom-intelligence-labs.github.io/testing/">
+<meta property="og:type" content="website"><meta property="og:title" content="AXIOM Testing | Catch a pricing regression."><meta property="og:description" content="Check a calculation against a small set of integer examples. See how one changed operator affects the total before you accept a patch."><meta property="og:url" content="https://axiom-intelligence-labs.github.io/testing/">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><script defer src="../client.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a><header><a href="../"><img width="144" height="30" src="../axiom.svg" alt="AXIOM home"></a><nav><a href="../#tools">All tools</a><a href="#access">Access</a><a href="https://github.com/AXIOM-Intelligence-Labs">GitHub ↗</a></nav></header>
+<main id="main"><div class="hero"><div><small>AXIOM &nbsp; / &nbsp; Code</small><h1>Testing</h1>
+<p class="lead">Catch a pricing regression.</p><p>Check a calculation against a small set of integer examples. See how one changed operator affects the total before you accept a patch.</p>
+<a class="cta" href="#guide">Read the guide &nbsp; ↓</a></div>
+<section class="example"><small>Synthetic example &nbsp; / &nbsp; Testing</small>
+<div class="choices"><button data-step="step0" aria-controls="step0" aria-pressed="true">Original</button><button data-step="step1" aria-controls="step1" aria-pressed="false">Regression</button><button data-step="step2" aria-controls="step2" aria-pressed="false">Repair</button></div>
+<div aria-live="polite"><div id="step0"><strong>12</strong><h2>Expected 12</h2><p>The original calculation adds 7 and 5. The example passes.</p></div><div id="step1" hidden><strong>2</strong><h2>Expected 12</h2><p>Subtracting 5 from 7 breaks the contract. This case fails.</p></div><div id="step2" hidden><strong>12</strong><h2>Expected 12</h2><p>The corrected expression adds both numbers again. This case passes.</p></div></div></section></div>
+<section id="guide" class="guide"><div><small>Quick guide</small><h2>Read the example</h2><p>Select each stage in order to compare the recorded results.</p><ol><li><b>Original</b> &middot; Expected 12</li><li><b>Regression</b> &middot; Expected 12</li><li><b>Repair</b> &middot; Expected 12</li></ol></div><div><small>Scope</small><h2>What to check</h2><p>The evaluator supports a restricted set of Python expressions. Test the complete application separately.</p><a href="../scribe/">Next tool · Scribe →</a></div></section>
+<section id="access"><h2>Product access</h2><p>The product repositories and installation guides are private during evaluation. If you already have access, start with the README in your product checkout. The public examples use synthetic data.</p></section></main>
+<footer>© 2026 Farooq Azam <a href="https://github.com/AXIOM-Intelligence-Labs/axiom-intelligence-labs.github.io#readme">Site licenses ↗</a></footer></body></html>

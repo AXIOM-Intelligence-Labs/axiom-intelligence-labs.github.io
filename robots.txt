@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://axiom-intelligence-labs.github.io/sitemap.xml
