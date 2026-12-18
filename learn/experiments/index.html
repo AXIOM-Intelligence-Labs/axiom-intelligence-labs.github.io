@@ -7,23 +7,41 @@
  <a class="github" href="https://github.com/AXIOM-Intelligence-Labs">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" class="icon" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
  <main id="main"><div class="trail"><a href="../">Developer Guide</a> / Analysis / Experiments</div>
   <div class="course"><aside><small>Lesson 10 / 16</small>
-  <a href="#problem">The problem</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Change the input</a>
+  <a href="#problem">The problem</a><a hidden data-interactive href="#playground">Experiment</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Practice</a>
   <a href="../../experiments/">Explore Experiments ↗</a></aside>
   <article><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9h5v11m6 0V4h5v16M2 20h20"/></svg> Experiments &nbsp; / &nbsp; Python lab</small><h1 id="problem">Should a one-off outage change the build time estimate?</h1>
-  <p class="sub">Build engineers comparing prediction rules</p><p>Three build durations in minutes for training and two later builds for evaluation. Use the same training data to fit a mean and a median. Compare their average absolute errors on the two later builds.</p>
+  <p class="sub">Build engineers comparing prediction rules</p><p><b>Starting example</b> · Three build durations in minutes for training and two later builds for evaluation. Use the same training data to fit a mean and a median. Compare their average absolute errors on the two later builds.</p>
+  <section class="playground embedded" id="playground" aria-label="Interactive example" hidden tabindex="-1">
+ <template data-cases>{&quot;experiments&quot;:{&quot;control&quot;:&quot;Third training build&quot;,&quot;task&quot;:&quot;Do two estimates have to agree to produce the same average absolute error?&quot;,&quot;from&quot;:&quot;train = [5, 6, 28]&quot;,&quot;variants&quot;:[[&quot;28 minutes&quot;,&quot;train = [5, 6, 28]&quot;,&quot;The slow run pulls the mean up to 13 minutes. The median stays at six and misses each later build by just one minute.&quot;,&quot;Median cuts error by 6 min&quot;,[[&quot;Mean error&quot;,7,&quot;7 min&quot;],[&quot;Median error&quot;,1,&quot;1 min&quot;]],&quot;mean 7\nmedian 1&quot;],[&quot;7 minutes&quot;,&quot;train = [5, 6, 7]&quot;,&quot;Both rules predict six minutes. Each misses the five-minute and seven-minute builds by one minute.&quot;,&quot;Same prediction and error&quot;,[[&quot;Mean error&quot;,1,&quot;1 min&quot;],[&quot;Median error&quot;,1,&quot;1 min&quot;]],&quot;mean 1\nmedian 1&quot;],[&quot;10 minutes&quot;,&quot;train = [5, 6, 10]&quot;,&quot;The mean predicts seven and misses by two minutes and zero. The median predicts six and misses both by one. Their average errors match.&quot;,&quot;Different guesses, same error&quot;,[[&quot;Mean error&quot;,1,&quot;1 min&quot;],[&quot;Median error&quot;,1,&quot;1 min&quot;]],&quot;mean 1\nmedian 1&quot;]],&quot;title&quot;:&quot;Experiments&quot;,&quot;goal&quot;:[2,&quot;Give the two rules different estimates with equal average error.&quot;,&quot;Try a run between the normal time and the outage.&quot;],&quot;problem&quot;:&quot;Should a one-off outage change the build time estimate?&quot;}}</template>
+ <div class="play-main"><div class="play-head"><small>Experiment · Experiments</small></div>
+ <h2 data-question>Change one input</h2>
+ <p data-task></p>
+ <fieldset class="tuning"><legend></legend><div data-inputs></div></fieldset>
+ <div class="goal"><button type="button" data-goal aria-expanded="false" aria-controls="mission">Try a challenge</button>
+ <div id="mission" hidden><strong data-target></strong><div role="status" data-verdict></div></div></div></div>
+ <div class="result-sheet">
+ <div class="sheet-head"><small>Result</small><button type="button" data-restart>↺ Reset</button></div>
+ <div aria-live="polite" aria-atomic="true" class="readings"><h3 data-summary></h3><div data-bars></div><p data-why></p></div>
+ <div class="sheet-bottom"><a href="#code">See the Python ↓</a><a href="#output">View output ↓</a></div></div>
+ <p class="play-caption">Synthetic example · Results recorded with Python 3.11. Links carry the selected example.</p>
+ </section>
   <h2 id="code">Run the example</h2>
   <p>Save this as <code>experiments_lab.py</code> and run <code>python experiments_lab.py</code> in the same folder. Use Python 3.11. This standalone exercise illustrates the method with synthetic data. It does not call AXIOM.</p>
-  <div class="sample"><div><span>experiments_lab.py</span><a download href="experiments_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>from statistics import mean, median
+  <div class="patch" hidden><b>Changes from the original</b><pre tabindex="0" aria-label="Python changes"></pre><a href="#playground">Adjust the input ↑</a></div>
+  <div class="sample"><div><span>experiments_lab.py</span><a download="experiments_lab.py" href="experiments_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>from statistics import mean, median
 
 train = [5, 6, 28]
 later = [5, 7]
 for rule in (mean, median):
     guess = rule(train)
     errors = [abs(x - guess) for x in later]
-    print(rule.__name__, mean(errors))</code></pre></div>
+    print(rule.__name__, mean(errors))</code></pre></div><div class="code-actions"><label hidden data-interactive><input type="checkbox" data-wrap> Wrap long lines</label><span data-feedback role="status"></span></div>
   <h2 id="output">Read the result</h2><pre class="stdout" tabindex="0" aria-label="Expected output">mean 7
 median 1</pre>
-  <p>The mean misses by seven minutes on average. The median misses by one. For this sample the median is more useful.</p><p class="caution"><b>Limit</b> · Two held-out builds give little evidence about future outages. Repeat with different time periods before choosing a default.</p>
-  <h2 id="try">Change the input</h2><p>Replace the 28-minute outage with a seven-minute run. Which rule wins now?</p><details><summary>Check your answer</summary><p>The methods tie. Both predict six minutes and miss by one minute on average.</p></details>
+  <div class="comparison" hidden><b>Original output</b><pre class="stdout" aria-label="Original output" tabindex="0">mean 7
+median 1</pre></div>
+  <p data-interpret>The mean misses by seven minutes on average. The median misses by one. For this sample the median is more useful.</p><p class="caution"><b>Limit</b> · Two held-out builds give little evidence about future outages. Repeat with different time periods before choosing a default.</p>
+  <h2 id="try">Practice on the original</h2><a hidden data-original href="./#playground">Restore original example ↑</a><p>Replace the 28-minute outage with a seven-minute run. Which rule wins now?</p><details><summary>Check your answer</summary><p>The methods tie. Both predict six minutes and miss by one minute on average.</p></details>
   <p>Compare this exercise with the <a href="../../experiments/#lesson">Experiments field guide</a> for technical references, trade-offs and troubleshooting.</p>
+  <div class="finish" hidden><button type="button" data-complete="experiments" aria-pressed="false">Mark lesson complete</button><span role="status"></span></div>
   <div class="next"><a href="../">← All lessons</a><a href="../forecast/">Next · Forecast →</a></div></article></div></main><footer><span>© 2026 Farooq Azam</span><a href="../../learn/">All lessons</a><a href="#main">Back to top ↑</a></footer></body></html>

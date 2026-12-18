@@ -7,13 +7,28 @@
  <a class="github" href="https://github.com/AXIOM-Intelligence-Labs">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" class="icon" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
  <main id="main"><div class="trail"><a href="../">Developer Guide</a> / Analysis / Forecast</div>
   <div class="course"><aside><small>Lesson 11 / 16</small>
-  <a href="#problem">The problem</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Change the input</a>
+  <a href="#problem">The problem</a><a hidden data-interactive href="#playground">Experiment</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Practice</a>
   <a href="../../forecast/">Explore Forecast ↗</a></aside>
   <article><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 16l5-6 3 3 7-8m-5 0h5v5"/></svg> Forecast &nbsp; / &nbsp; Python lab</small><h1 id="problem">Should tomorrow’s staffing plan follow the latest ticket spike?</h1>
-  <p class="sub">Support planners backtesting daily demand</p><p>Six daily ticket counts in time order and a three-day lookback. At each step predict the next count using yesterday’s value and the preceding three-day average. Score both over identical days.</p>
+  <p class="sub">Support planners backtesting daily demand</p><p><b>Starting example</b> · Six daily ticket counts in time order and a three-day lookback. At each step predict the next count using yesterday’s value and the preceding three-day average. Score both over identical days.</p>
+  <section class="playground embedded" id="playground" aria-label="Interactive example" hidden tabindex="-1">
+ <template data-cases>{&quot;forecast&quot;:{&quot;control&quot;:&quot;Tickets on the last day&quot;,&quot;task&quot;:&quot;The first five days saw 12, 18, 15, 15 and 21 tickets. Change day six to see which prediction rule misses by less.&quot;,&quot;from&quot;:&quot;21, 15]&quot;,&quot;slider&quot;:{&quot;start&quot;:9,&quot;step&quot;:3,&quot;unit&quot;:&quot;tickets&quot;},&quot;defaults&quot;:2,&quot;variants&quot;:[[&quot;9&quot;,&quot;21, 9]&quot;,&quot;Day six had 9 tickets. The two forecasts were 21 and 17. The bars show average absolute error in tickets over the last three days. Lower is better.&quot;,&quot;Three-day mean wins&quot;,[[&quot;Last count&quot;,6,&quot;6.00&quot;],[&quot;Three-day mean&quot;,4.333333333333333,&quot;4.33&quot;]],&quot;6 4.33&quot;],[&quot;12&quot;,&quot;21, 12]&quot;,&quot;Day six had 12 tickets. The two forecasts were 21 and 17. The bars show average absolute error in tickets over the last three days. Lower is better.&quot;,&quot;Three-day mean wins&quot;,[[&quot;Last count&quot;,5,&quot;5.00&quot;],[&quot;Three-day mean&quot;,3.3333333333333335,&quot;3.33&quot;]],&quot;5 3.33&quot;],[&quot;15&quot;,&quot;21, 15]&quot;,&quot;Day six had 15 tickets. The two forecasts were 21 and 17. The bars show average absolute error in tickets over the last three days. Lower is better.&quot;,&quot;Three-day mean wins&quot;,[[&quot;Last count&quot;,4,&quot;4.00&quot;],[&quot;Three-day mean&quot;,2.3333333333333335,&quot;2.33&quot;]],&quot;4 2.33&quot;],[&quot;18&quot;,&quot;21, 18]&quot;,&quot;Day six had 18 tickets. The two forecasts were 21 and 17. The bars show average absolute error in tickets over the last three days. Lower is better.&quot;,&quot;Three-day mean wins&quot;,[[&quot;Last count&quot;,3,&quot;3.00&quot;],[&quot;Three-day mean&quot;,2,&quot;2.00&quot;]],&quot;3 2&quot;],[&quot;21&quot;,&quot;21, 21]&quot;,&quot;Day six had 21 tickets. The two forecasts were 21 and 17. The bars show average absolute error in tickets over the last three days. Lower is better.&quot;,&quot;Last count wins&quot;,[[&quot;Last count&quot;,2,&quot;2.00&quot;],[&quot;Three-day mean&quot;,3,&quot;3.00&quot;]],&quot;2 3&quot;],[&quot;24&quot;,&quot;21, 24]&quot;,&quot;Day six had 24 tickets. The two forecasts were 21 and 17. The bars show average absolute error in tickets over the last three days. Lower is better.&quot;,&quot;Last count wins&quot;,[[&quot;Last count&quot;,3,&quot;3.00&quot;],[&quot;Three-day mean&quot;,4,&quot;4.00&quot;]],&quot;3 4&quot;]],&quot;title&quot;:&quot;Forecast&quot;,&quot;goal&quot;:[4,&quot;Make the last-count rule win with exactly two tickets of average error.&quot;,&quot;Which final count would match the previous day?&quot;],&quot;problem&quot;:&quot;Should tomorrow’s staffing plan follow the latest ticket spike?&quot;}}</template>
+ <div class="play-main"><div class="play-head"><small>Experiment · Forecast</small></div>
+ <h2 data-question>Change one input</h2>
+ <p data-task></p>
+ <fieldset class="tuning"><legend></legend><div data-inputs></div></fieldset>
+ <div class="goal"><button type="button" data-goal aria-expanded="false" aria-controls="mission">Try a challenge</button>
+ <div id="mission" hidden><strong data-target></strong><div role="status" data-verdict></div></div></div></div>
+ <div class="result-sheet">
+ <div class="sheet-head"><small>Result</small><button type="button" data-restart>↺ Reset</button></div>
+ <div aria-live="polite" aria-atomic="true" class="readings"><h3 data-summary></h3><div data-bars></div><p data-why></p></div>
+ <div class="sheet-bottom"><a href="#code">See the Python ↓</a><a href="#output">View output ↓</a></div></div>
+ <p class="play-caption">Synthetic example · Results recorded with Python 3.11. Links carry the selected example.</p>
+ </section>
   <h2 id="code">Run the example</h2>
   <p>Save this as <code>forecast_lab.py</code> and run <code>python forecast_lab.py</code> in the same folder. Use Python 3.11. This standalone exercise illustrates the method with synthetic data. It does not call AXIOM.</p>
-  <div class="sample"><div><span>forecast_lab.py</span><a download href="forecast_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>from statistics import mean
+  <div class="patch" hidden><b>Changes from the original</b><pre tabindex="0" aria-label="Python changes"></pre><a href="#playground">Adjust the input ↑</a></div>
+  <div class="sample"><div><span>forecast_lab.py</span><a download="forecast_lab.py" href="forecast_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>from statistics import mean
 
 tickets = [12, 18, 15, 15, 21, 15]
 last, rolling = [], []
@@ -22,9 +37,11 @@ for i in range(3, len(tickets)):
     actual = tickets[i]
     last.append(abs(actual - past[-1]))
     rolling.append(abs(actual - mean(past)))
-print(round(mean(last), 2), round(mean(rolling), 2))</code></pre></div>
+print(round(mean(last), 2), round(mean(rolling), 2))</code></pre></div><div class="code-actions"><label hidden data-interactive><input type="checkbox" data-wrap> Wrap long lines</label><span data-feedback role="status"></span></div>
   <h2 id="output">Read the result</h2><pre class="stdout" tabindex="0" aria-label="Expected output">4 2.33</pre>
-  <p>The three-day average misses by 2.33 tickets per day. Repeating the last count misses by four. Inspect more weeks before changing staffing.</p><p class="caution"><b>Limit</b> · A backtest describes historical error. A holiday or a new product release could change the pattern.</p>
-  <h2 id="try">Change the input</h2><p>Change the last count to 18. Does the same rule still win?</p><details><summary>Check your answer</summary><p>The rolling average still wins. Its average error falls to two tickets, while the last value misses by three.</p></details>
+  <div class="comparison" hidden><b>Original output</b><pre class="stdout" aria-label="Original output" tabindex="0">4 2.33</pre></div>
+  <p data-interpret>The three-day average misses by 2.33 tickets per day. Repeating the last count misses by four. Inspect more weeks before changing staffing.</p><p class="caution"><b>Limit</b> · A backtest describes historical error. A holiday or a new product release could change the pattern.</p>
+  <h2 id="try">Practice on the original</h2><a hidden data-original href="./#playground">Restore original example ↑</a><p>Change the last count to 18. Does the same rule still win?</p><details><summary>Check your answer</summary><p>The rolling average still wins. Its average error falls to two tickets, while the last value misses by three.</p></details>
   <p>Compare this exercise with the <a href="../../forecast/#lesson">Forecast field guide</a> for technical references, trade-offs and troubleshooting.</p>
+  <div class="finish" hidden><button type="button" data-complete="forecast" aria-pressed="false">Mark lesson complete</button><span role="status"></span></div>
   <div class="next"><a href="../">← All lessons</a><a href="../simulation/">Next · Simulation →</a></div></article></div></main><footer><span>© 2026 Farooq Azam</span><a href="../../learn/">All lessons</a><a href="#main">Back to top ↑</a></footer></body></html>

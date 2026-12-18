@@ -196,15 +196,22 @@ for (const question of document.querySelectorAll(".challenge")) {
   }
 }
 for (const button of document.querySelectorAll("[data-copy]")) {
-  if (!navigator.clipboard) continue;
+  const feedback = document.querySelector('[data-feedback]');
   button.hidden = false;
   button.addEventListener("click", async () => {
+    const sample = button.closest(".sample").querySelector("code");
     try {
-      const sample = button.closest(".sample")?.querySelector("code");
-      if (!sample?.textContent) throw Error("No code in sample");
       await navigator.clipboard.writeText(sample.textContent);
       button.textContent = "Copied";
-    } catch { button.textContent = "Select the text to copy"; }
+      feedback.textContent = "Example copied to the clipboard.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(sample);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = "Code selected. Use the Copy command on your device.";
+    }
     setTimeout(() => { button.textContent = "Copy"; }, 2500);
   });
 }
@@ -221,9 +228,238 @@ for (const input of document.querySelectorAll("[data-filter]")) {
     if (clear) clear.hidden = !input.value;
     let count=0;
     for (const row of rows) {
-      row.hidden = !row.textContent.toLowerCase().includes(input.value.trim().toLowerCase());
+      row.hidden = !input.value.toLowerCase().trim().split(/\s+/).every(term =>
+        (row.textContent+' '+(row.dataset.keywords||'')).toLowerCase().includes(term));
       if (!row.hidden) count++;
     }
     document.getElementById("matches").textContent = count ? count + (count === 1 ? " match" : " matches") : "No match. Clear the search or try another task.";
   });
 }
+
+// The browser only selects among fixed Python examples recorded at build time.
+(() => {
+  const find = (s, root=document) => root.querySelector(s);
+  const all = (s, root=document) => [...root.querySelectorAll(s)];
+  function tag(name, text, className) {
+    const node = document.createElement(name);
+    if (text != null) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  for (const a of all('[data-interactive]'))a.hidden=false;
+  const paths = find('[data-paths]');
+  if (paths) {
+    const tabs = all('[data-track]');
+    function activate(track) {
+      for (const b of tabs) b.setAttribute('aria-pressed', String(b.dataset.track === track));
+      for (const path of all('[data-path]')) path.hidden = path.dataset.path !== track;
+    }
+    for (const button of tabs) button.onclick = () => activate(button.dataset.track);
+    paths.hidden = false;
+  }
+  const complete = find('[data-complete]');
+  if (paths || complete) {
+    const prefix = 'axiom.learn.v1.';
+    function progress() {
+      try {
+        const done = key => localStorage.getItem(prefix+key)==='done';
+        if (paths) {
+          const finished = new Set();
+          for (const link of all('[data-progress]')) {
+            const key = link.dataset.progress;
+            const success = done(key);
+            link.classList.toggle('done', success);
+            if (success) {
+              finished.add(key);
+              link.setAttribute('aria-label', link.innerText + ' · Completed');
+            } else link.removeAttribute('aria-label');
+          }
+          find('[data-total]').textContent = finished.size ? finished.size+' / 16 complete' : '4 paths';
+        }
+        if (complete) {
+          complete.parentElement.hidden = false;
+          const marked = done(complete.dataset.complete);
+          complete.setAttribute('aria-pressed', String(marked));
+          complete.textContent = marked ? '✓ Completed · Undo' : 'Mark lesson complete';
+          complete.nextElementSibling.textContent = marked ? 'Saved in this browser.' : 'Progress stays in this browser.';
+        }
+      } catch { if (complete) complete.parentElement.hidden = true; }
+    }
+    progress();
+    window.addEventListener('pageshow', progress);
+    window.addEventListener('storage', progress);
+    if (complete) complete.onclick = () => {
+      const key=prefix+complete.dataset.complete;
+      try {
+        if (localStorage.getItem(key)==='done') localStorage.removeItem(key);
+        else localStorage.setItem(key,'done');
+        progress();
+      } catch { complete.nextElementSibling.textContent='This browser could not save progress.'; }
+    };
+  }
+
+  const area = find('#playground');
+  if (!area) return;
+  const pool=JSON.parse(find('[data-cases]',area).content.textContent);
+  const select=find('[data-tool]');
+  const ids=Object.keys(pool);
+  const slots=find('[data-inputs]');
+  const source=find('.sample pre code');
+  const original=source?.textContent;
+  const interpretation=find('[data-interpret]')?.textContent;
+  const download=find('.sample a[download]');
+  const link=download?.getAttribute('href');
+  const bars=find('[data-bars]');
+  const jump=find('[data-jump]');
+  const query=new URLSearchParams(location.search);
+  let key, settings, initial, blob, choice;
+  const challenge=find('[data-goal]'), mission=find('#mission');
+  function goalStatus(attempted) {
+    const solved=choice===settings.goal[0];
+    mission.classList.toggle('solved',solved);
+    find('[data-verdict]').textContent=solved?'Solved! '+settings.variants[choice][3]+'.':
+      attempted?'Try again. '+settings.goal[2]:'Use the controls above to reach the goal.';
+  }
+  challenge.onclick=()=>{
+    mission.hidden=!mission.hidden;
+    challenge.setAttribute('aria-expanded',String(!mission.hidden));
+    challenge.textContent=mission.hidden?'Try a challenge':'Hide challenge';
+    if(!mission.hidden)goalStatus(false);
+  };
+  if(source) {
+    const wrap=find('[data-wrap]');
+    wrap.checked=matchMedia('(max-width: 650px)').matches;
+    wrap.onchange=()=>source.parentElement.classList.toggle('wrapped',wrap.checked);
+    wrap.onchange();
+  }
+  function updateExample(current, variant) {
+    const code=original.replace(settings.from,()=>variant[1]);
+    source.textContent=code;
+    find('#output + pre').textContent=variant[5];
+    find('[data-interpret]').textContent=current===initial ? interpretation : variant[2];
+    find('[data-feedback]').textContent='';
+    find('[data-copy]').textContent='Copy';
+    const patch=find('.patch');
+    patch.hidden=current===initial;
+    find('[data-original]').hidden=current===initial;
+    find('.comparison').hidden=current===initial;
+    find('#output').textContent=current===initial?'Read the result':'Output for your selection';
+    if (blob) URL.revokeObjectURL(blob);
+    if (current===initial) {
+      download.setAttribute('href',link);
+      blob=undefined;
+      return;
+    }
+    blob=URL.createObjectURL(new Blob([code.trimEnd()+'\n'],{type:'text/plain;charset=utf-8'}));
+    download.href=blob;
+    const before=original.split('\n'), after=code.split('\n');
+    while(before.length && before[0]===after[0]){before.shift();after.shift();}
+    while(before.length && before.at(-1)===after.at(-1)){before.pop();after.pop();}
+    const lines=find('pre',patch);
+    lines.replaceChildren();
+    for (const line of before) lines.append(tag('span','− '+line+'\n','removed'));
+    for (const line of after) lines.append(tag('span','+ '+line+'\n','added'));
+  }
+  function draw(rows) {
+    // Use the same scale across choices. Values in days get their own scale.
+    const maxima = settings.variants.flatMap(v=>v[4]).filter(row=>!row[2].includes('days')).map(row=>row[1]);
+    const limit = Math.max(1,...maxima);
+    while (bars.childElementCount < rows.length) {
+      const bar=tag('div',null,'metric');
+      const rail=tag('span',null,'rail');
+      rail.setAttribute('aria-hidden','true');
+      rail.append(tag('i'));
+      bar.append(tag('span'),rail,tag('b'));
+      bars.append(bar);
+    }
+    rows.forEach(([label,value,display],i)=>{
+      const bar=bars.children[i];
+      const max=display.includes('days') ? 60 : limit;
+      bar.firstChild.textContent=label;
+      bar.lastChild.textContent=display;
+      bar.classList.toggle('unbounded',value===null);
+      find('i',bar).style.width=(value===null ? 100 : value/max*100)+'%';
+    });
+  }
+  function change(i, share=true) {
+    choice=i;
+    if(!mission.hidden)goalStatus(share && i!==initial);
+    const v=settings.variants[i];
+    const range=find('input',slots);
+    if(range) {
+      range.value=v[0];
+      const val=v[0]+' '+settings.slider.unit;
+      range.setAttribute('aria-valuetext',val);
+      find('[data-value]').textContent=val;
+    } else for (const b of all('[data-pick]')) b.setAttribute('aria-pressed',String(Number(b.dataset.pick)===i));
+    find('[data-summary]').textContent=v[3];
+    draw(v[4]);
+    find('[data-why]').textContent=v[2];
+    const params=i===initial?'':'?case='+i;
+    if (source) updateExample(i,v);
+    else {
+      find('[data-open]').href=(select?'':'../')+'learn/'+key+'/'+params+'#playground';
+      if(select) {
+        const about=find('[data-about]');
+        about.href=key+'/'+params+'#playground';
+        about.textContent='About '+settings.title;
+      }
+    }
+    if(share) {
+      const url=new URL(location.href);
+      if(select)url.searchParams.set('tool',key);
+      if(i===initial)url.searchParams.delete('case');
+      else url.searchParams.set('case',String(i));
+      url.hash='playground';
+      try { history.replaceState(history.state,'',url); } catch { /* File previews may disallow changes. */ }
+    }
+  }
+  function showTool(id,first=false) {
+    key=id;
+    settings=pool[key];
+    initial=settings.defaults??0;
+    find('[data-target]').textContent=settings.goal[1];
+    if(select) select.value=key;
+    if(!source) find('[data-question]').textContent=settings.problem;
+    find('[data-task]').textContent=settings.task;
+    find('legend',area).textContent=settings.control;
+    slots.replaceChildren();
+    bars.replaceChildren();
+    if(settings.slider) {
+      const {start,step}=settings.slider;
+      const range=tag('input');
+      range.type='range';
+      range.min=start;
+      range.max=start+(settings.variants.length-1)*step;
+      range.step=step;
+      range.setAttribute('aria-label',settings.control);
+      range.oninput=()=>change((range.valueAsNumber-start)/step);
+      const amount=tag('strong');
+      amount.setAttribute('data-value','');
+      slots.append(tag('span',range.min),range,tag('span',range.max),amount);
+    } else {
+      for (const [i,v] of settings.variants.entries()){
+        const b=tag('button',v[0]);
+        b.type='button';
+        b.dataset.pick=i;
+        b.onclick=()=>change(i);
+        slots.append(b);
+      }
+    }
+    const q=query.get('case');
+    const selected=first && /^\d{1,2}$/.test(q) && Number(q)<settings.variants.length ? Number(q) : initial;
+    change(selected,!first);
+  }
+  if(select){
+    select.onchange=()=>showTool(select.value);
+    find('[data-forward]').onclick=()=>showTool(ids[(ids.indexOf(key)+1)%ids.length]);
+    find('[data-back]').onclick=()=>showTool(ids[(ids.indexOf(key)-1+ids.length)%ids.length]);
+  }
+  find('[data-restart]').onclick=()=>{change(initial);if(!mission.hidden)goalStatus(false);};
+  showTool(ids.includes(query.get('tool'))?query.get('tool'):select?.value??ids[0],true);
+  area.hidden=false;
+  if(jump){
+    jump.href='#playground';
+    jump.firstChild.textContent=select?'Try a tool ':'Try it yourself ';
+  }
+})();

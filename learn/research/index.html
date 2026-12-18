@@ -7,13 +7,28 @@
  <a class="github" href="https://github.com/AXIOM-Intelligence-Labs">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" class="icon" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
  <main id="main"><div class="trail"><a href="../">Developer Guide</a> / Knowledge / Research</div>
   <div class="course"><aside><small>Lesson 04 / 16</small>
-  <a href="#problem">The problem</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Change the input</a>
+  <a href="#problem">The problem</a><a hidden data-interactive href="#playground">Experiment</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Practice</a>
   <a href="../../research/">Explore Research ↗</a></aside>
   <article><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6l3 3 3-3h6v8M3 3v15h6l3 2V6M14 15a3 3 0 1 0 6 0 3 3 0 1 0-6 0M19 17l4 4"/></svg> Research &nbsp; / &nbsp; Python lab</small><h1 id="problem">Do three citations provide three independent studies of battery life?</h1>
-  <p class="sub">Analysts preparing an evidence brief</p><p>Three synthetic citation records, including a repeated identifier and an unavailable paper. Normalize the identifier forms, group repeated citations and track which groups have any readable evidence.</p>
+  <p class="sub">Analysts preparing an evidence brief</p><p><b>Starting example</b> · Three synthetic citation records, including a repeated identifier and an unavailable paper. Normalize the identifier forms, group repeated citations and track which groups have any readable evidence.</p>
+  <section class="playground embedded" id="playground" aria-label="Interactive example" hidden tabindex="-1">
+ <template data-cases>{&quot;research&quot;:{&quot;control&quot;:&quot;Third citation&quot;,&quot;task&quot;:&quot;Does access to a full paper always add another source to the battery review?&quot;,&quot;variants&quot;:[[&quot;Blocked paper&quot;,&quot;(\&quot;10.0000/lab\&quot;, \&quot;blocked\&quot;)&quot;,&quot;The first two citations share one identifier. Only their abstract is readable. The other paper needs follow-up.&quot;,&quot;One readable source&quot;,[[&quot;Citations&quot;,3,&quot;3&quot;],[&quot;Distinct IDs&quot;,2,&quot;2&quot;],[&quot;Readable IDs&quot;,1,&quot;1&quot;]],&quot;2 sources\n1 readable&quot;],[&quot;Full paper&quot;,&quot;(\&quot;10.0000/lab\&quot;, \&quot;full text\&quot;)&quot;,&quot;The second identifier now has readable full text. The first two citations still point to one abstract.&quot;,&quot;Two readable sources&quot;,[[&quot;Citations&quot;,3,&quot;3&quot;],[&quot;Distinct IDs&quot;,2,&quot;2&quot;],[&quot;Readable IDs&quot;,2,&quot;2&quot;]],&quot;2 sources\n2 readable&quot;],[&quot;Full duplicate&quot;,&quot;(\&quot;10.0000/cell\&quot;, \&quot;full text\&quot;)&quot;,&quot;All three citations now use the same identifier. Full text gives more detail about one source without adding a second study.&quot;,&quot;Three citations, one ID&quot;,[[&quot;Citations&quot;,3,&quot;3&quot;],[&quot;Distinct IDs&quot;,1,&quot;1&quot;],[&quot;Readable IDs&quot;,1,&quot;1&quot;]],&quot;1 sources\n1 readable&quot;]],&quot;from&quot;:&quot;(\&quot;10.0000/lab\&quot;, \&quot;blocked\&quot;)&quot;,&quot;title&quot;:&quot;Research&quot;,&quot;goal&quot;:[2,&quot;Keep all three citations but leave only one distinct identifier.&quot;,&quot;Two entries already use the same identifier. Change the third.&quot;],&quot;problem&quot;:&quot;Do three citations provide three independent studies of battery life?&quot;}}</template>
+ <div class="play-main"><div class="play-head"><small>Experiment · Research</small></div>
+ <h2 data-question>Change one input</h2>
+ <p data-task></p>
+ <fieldset class="tuning"><legend></legend><div data-inputs></div></fieldset>
+ <div class="goal"><button type="button" data-goal aria-expanded="false" aria-controls="mission">Try a challenge</button>
+ <div id="mission" hidden><strong data-target></strong><div role="status" data-verdict></div></div></div></div>
+ <div class="result-sheet">
+ <div class="sheet-head"><small>Result</small><button type="button" data-restart>↺ Reset</button></div>
+ <div aria-live="polite" aria-atomic="true" class="readings"><h3 data-summary></h3><div data-bars></div><p data-why></p></div>
+ <div class="sheet-bottom"><a href="#code">See the Python ↓</a><a href="#output">View output ↓</a></div></div>
+ <p class="play-caption">Synthetic example · Results recorded with Python 3.11. Links carry the selected example.</p>
+ </section>
   <h2 id="code">Run the example</h2>
   <p>Save this as <code>research_lab.py</code> and run <code>python research_lab.py</code> in the same folder. Use Python 3.11. This standalone exercise illustrates the method with synthetic data. It does not call AXIOM.</p>
-  <div class="sample"><div><span>research_lab.py</span><a download href="research_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>records = [
+  <div class="patch" hidden><b>Changes from the original</b><pre tabindex="0" aria-label="Python changes"></pre><a href="#playground">Adjust the input ↑</a></div>
+  <div class="sample"><div><span>research_lab.py</span><a download="research_lab.py" href="research_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>records = [
     (&quot;doi:10.0000/CELL&quot;, &quot;abstract&quot;),
     (&quot;10.0000/cell&quot;, &quot;abstract&quot;),
     (&quot;10.0000/lab&quot;, &quot;blocked&quot;),
@@ -25,10 +40,13 @@ for raw, access in records:
     if access in {&quot;abstract&quot;, &quot;full text&quot;}:
         readable.add(key)
 print(len(sources), &quot;sources&quot;)
-print(len(readable), &quot;readable&quot;)</code></pre></div>
+print(len(readable), &quot;readable&quot;)</code></pre></div><div class="code-actions"><label hidden data-interactive><input type="checkbox" data-wrap> Wrap long lines</label><span data-feedback role="status"></span></div>
   <h2 id="output">Read the result</h2><pre class="stdout" tabindex="0" aria-label="Expected output">2 sources
 1 readable</pre>
-  <p>Two identifiers remain. Only one has readable material, and that material is an abstract. Keep the other source on the follow-up list.</p><p class="caution"><b>Limit</b> · A shared identifier helps detect repeated references. Unique identifiers alone cannot establish study independence.</p>
-  <h2 id="try">Change the input</h2><p>Make the third record available as full text. How many sources can you now inspect?</p><details><summary>Check your answer</summary><p>Both sources are available. The two citations to the first source still count as one source.</p></details>
+  <div class="comparison" hidden><b>Original output</b><pre class="stdout" aria-label="Original output" tabindex="0">2 sources
+1 readable</pre></div>
+  <p data-interpret>Two identifiers remain. Only one has readable material, and that material is an abstract. Keep the other source on the follow-up list.</p><p class="caution"><b>Limit</b> · A shared identifier helps detect repeated references. Unique identifiers alone cannot establish study independence.</p>
+  <h2 id="try">Practice on the original</h2><a hidden data-original href="./#playground">Restore original example ↑</a><p>Make the third record available as full text. How many sources can you now inspect?</p><details><summary>Check your answer</summary><p>Both sources are available. The two citations to the first source still count as one source.</p></details>
   <p>Compare this exercise with the <a href="../../research/#lesson">Research field guide</a> for technical references, trade-offs and troubleshooting.</p>
+  <div class="finish" hidden><button type="button" data-complete="research" aria-pressed="false">Mark lesson complete</button><span role="status"></span></div>
   <div class="next"><a href="../">← All lessons</a><a href="../search/">Next · Search →</a></div></article></div></main><footer><span>© 2026 Farooq Azam</span><a href="../../learn/">All lessons</a><a href="#main">Back to top ↑</a></footer></body></html>

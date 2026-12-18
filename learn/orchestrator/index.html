@@ -7,23 +7,42 @@
  <a class="github" href="https://github.com/AXIOM-Intelligence-Labs">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" class="icon" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
  <main id="main"><div class="trail"><a href="../">Developer Guide</a> / Operations / Orchestrator</div>
   <div class="course"><aside><small>Lesson 15 / 16</small>
-  <a href="#problem">The problem</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Change the input</a>
+  <a href="#problem">The problem</a><a hidden data-interactive href="#playground">Experiment</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Practice</a>
   <a href="../../orchestrator/">Explore Orchestrator ↗</a></aside>
   <article><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v6H2zM2 15h7v6H2zM15 15h7v6h-7zM12 9v3M5 15v-3h14v3"/></svg> Orchestrator &nbsp; / &nbsp; Python lab</small><h1 id="problem">Where should a nightly inventory job resume after a crash?</h1>
-  <p class="sub">Developers building restartable local jobs</p><p>An ordered task list and a prior receipt for the completed inventory scan. Check each task against the recorded completions for this run. List only steps that still need work.</p>
+  <p class="sub">Developers building restartable local jobs</p><p><b>Starting example</b> · An ordered task list and a prior receipt for the completed inventory scan. Check each task against the recorded completions for this run. List only steps that still need work.</p>
+  <section class="playground embedded" id="playground" aria-label="Interactive example" hidden tabindex="-1">
+ <template data-cases>{&quot;orchestrator&quot;:{&quot;control&quot;:&quot;Saved receipts&quot;,&quot;task&quot;:&quot;Which inventory steps would run again if some receipts were lost?&quot;,&quot;variants&quot;:[[&quot;Scan saved&quot;,&quot;done = {\&quot;scan\&quot;}&quot;,&quot;The scan has a receipt. Resume at reconcile, then produce the report. Both remaining steps record completion.&quot;,&quot;Resume at reconcile&quot;,[[&quot;Saved receipts&quot;,1,&quot;1&quot;],[&quot;Steps to run&quot;,2,&quot;2&quot;],[&quot;Repeat scan&quot;,0,&quot;No&quot;]],&quot;resume reconcile\nresume report\nremaining 0&quot;],[&quot;Two saved&quot;,&quot;done = {\&quot;scan\&quot;, \&quot;reconcile\&quot;}&quot;,&quot;The scan and reconciliation already have receipts. Only the report remains.&quot;,&quot;Resume at report&quot;,[[&quot;Saved receipts&quot;,2,&quot;2&quot;],[&quot;Steps to run&quot;,1,&quot;1&quot;],[&quot;Repeat scan&quot;,0,&quot;No&quot;]],&quot;resume report\nremaining 0&quot;],[&quot;None saved&quot;,&quot;done = set()&quot;,&quot;With no receipts the loop schedules all three steps. If scanning already happened, check for duplicate effects before retrying.&quot;,&quot;Restart from scan&quot;,[[&quot;Saved receipts&quot;,0,&quot;0&quot;],[&quot;Steps to run&quot;,3,&quot;3&quot;],[&quot;Repeat scan&quot;,1,&quot;Yes&quot;]],&quot;resume scan\nresume reconcile\nresume report\nremaining 0&quot;]],&quot;from&quot;:&quot;done = {\&quot;scan\&quot;}&quot;,&quot;title&quot;:&quot;Orchestrator&quot;,&quot;goal&quot;:[1,&quot;Resume only the report after a crash.&quot;,&quot;Save receipts for both earlier steps.&quot;],&quot;problem&quot;:&quot;Where should a nightly inventory job resume after a crash?&quot;}}</template>
+ <div class="play-main"><div class="play-head"><small>Experiment · Orchestrator</small></div>
+ <h2 data-question>Change one input</h2>
+ <p data-task></p>
+ <fieldset class="tuning"><legend></legend><div data-inputs></div></fieldset>
+ <div class="goal"><button type="button" data-goal aria-expanded="false" aria-controls="mission">Try a challenge</button>
+ <div id="mission" hidden><strong data-target></strong><div role="status" data-verdict></div></div></div></div>
+ <div class="result-sheet">
+ <div class="sheet-head"><small>Result</small><button type="button" data-restart>↺ Reset</button></div>
+ <div aria-live="polite" aria-atomic="true" class="readings"><h3 data-summary></h3><div data-bars></div><p data-why></p></div>
+ <div class="sheet-bottom"><a href="#code">See the Python ↓</a><a href="#output">View output ↓</a></div></div>
+ <p class="play-caption">Synthetic example · Results recorded with Python 3.11. Links carry the selected example.</p>
+ </section>
   <h2 id="code">Run the example</h2>
   <p>Save this as <code>orchestrator_lab.py</code> and run <code>python orchestrator_lab.py</code> in the same folder. Use Python 3.11. This standalone exercise illustrates the method with synthetic data. It does not call AXIOM.</p>
-  <div class="sample"><div><span>orchestrator_lab.py</span><a download href="orchestrator_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>steps = [&quot;scan&quot;, &quot;reconcile&quot;, &quot;report&quot;]
+  <div class="patch" hidden><b>Changes from the original</b><pre tabindex="0" aria-label="Python changes"></pre><a href="#playground">Adjust the input ↑</a></div>
+  <div class="sample"><div><span>orchestrator_lab.py</span><a download="orchestrator_lab.py" href="orchestrator_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>steps = [&quot;scan&quot;, &quot;reconcile&quot;, &quot;report&quot;]
 done = {&quot;scan&quot;}
 for step in steps:
     if step not in done:
         print(&quot;resume&quot;, step)
         done.add(step)
-print(&quot;remaining&quot;, len(set(steps) - done))</code></pre></div>
+print(&quot;remaining&quot;, len(set(steps) - done))</code></pre></div><div class="code-actions"><label hidden data-interactive><input type="checkbox" data-wrap> Wrap long lines</label><span data-feedback role="status"></span></div>
   <h2 id="output">Read the result</h2><pre class="stdout" tabindex="0" aria-label="Expected output">resume reconcile
 resume report
 remaining 0</pre>
-  <p>Resume at reconcile, then build the report. The completed scan is skipped. A repeat pass finds no unfinished work.</p><p class="caution"><b>Limit</b> · The set models one run in memory. Durable recovery needs stored receipts, and external effects require their own retry safeguards.</p>
-  <h2 id="try">Change the input</h2><p>Add a receipt for reconcile before resuming. Which step remains?</p><details><summary>Check your answer</summary><p>Only report remains. Use the same run identity when reading the earlier receipts.</p></details>
+  <div class="comparison" hidden><b>Original output</b><pre class="stdout" aria-label="Original output" tabindex="0">resume reconcile
+resume report
+remaining 0</pre></div>
+  <p data-interpret>Resume at reconcile, then build the report. The completed scan is skipped. A repeat pass finds no unfinished work.</p><p class="caution"><b>Limit</b> · The set models one run in memory. Durable recovery needs stored receipts, and external effects require their own retry safeguards.</p>
+  <h2 id="try">Practice on the original</h2><a hidden data-original href="./#playground">Restore original example ↑</a><p>Add a receipt for reconcile before resuming. Which step remains?</p><details><summary>Check your answer</summary><p>Only report remains. Use the same run identity when reading the earlier receipts.</p></details>
   <p>Compare this exercise with the <a href="../../orchestrator/#lesson">Orchestrator field guide</a> for technical references, trade-offs and troubleshooting.</p>
+  <div class="finish" hidden><button type="button" data-complete="orchestrator" aria-pressed="false">Mark lesson complete</button><span role="status"></span></div>
   <div class="next"><a href="../">← All lessons</a><a href="../telemetry/">Next · Telemetry →</a></div></article></div></main><footer><span>© 2026 Farooq Azam</span><a href="../../learn/">All lessons</a><a href="#main">Back to top ↑</a></footer></body></html>
