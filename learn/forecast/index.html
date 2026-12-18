@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Forecast Python lab | AXIOM Developer Guide</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Should tomorrow’s staffing plan follow the latest ticket spike?"><link rel="canonical" href="https://axiom-intelligence-labs.github.io/learn/forecast/">
+ <meta property="og:url" content="https://axiom-intelligence-labs.github.io/learn/forecast/"><meta property="og:title" content="Forecast Python lab"><meta property="og:description" content="Should tomorrow’s staffing plan follow the latest ticket spike?">
+ <link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css"><script defer src="../../client.js"></script></head>
+ <body class="docs"><a href="#main" class="skip">Skip to content</a><header><a class="brand" href="../../"><img width="144" height="30" src="../../night.svg" alt="AXIOM home"></a>
+ <nav aria-label="Main"><a href="../../#tools">Tools</a><a href="../../#workflow">Workflow</a><a href="../../learn/">Developer Guide</a><a href="../../#access">Access</a></nav>
+ <a class="github" href="https://github.com/AXIOM-Intelligence-Labs">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" class="icon" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
+ <main id="main"><div class="trail"><a href="../">Developer Guide</a> / Analysis / Forecast</div>
+  <div class="course"><aside><small>Lesson 11 / 16</small>
+  <a href="#problem">The problem</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Change the input</a>
+  <a href="../../forecast/">Explore Forecast ↗</a></aside>
+  <article><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 16l5-6 3 3 7-8m-5 0h5v5"/></svg> Forecast &nbsp; / &nbsp; Python lab</small><h1 id="problem">Should tomorrow’s staffing plan follow the latest ticket spike?</h1>
+  <p class="sub">Support planners backtesting daily demand</p><p>Six daily ticket counts in time order and a three-day lookback. At each step predict the next count using yesterday’s value and the preceding three-day average. Score both over identical days.</p>
+  <h2 id="code">Run the example</h2>
+  <p>Save this as <code>forecast_lab.py</code> and run <code>python forecast_lab.py</code> in the same folder. Use Python 3.11. This standalone exercise illustrates the method with synthetic data. It does not call AXIOM.</p>
+  <div class="sample"><div><span>forecast_lab.py</span><a download href="forecast_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>from statistics import mean
+
+tickets = [12, 18, 15, 15, 21, 15]
+last, rolling = [], []
+for i in range(3, len(tickets)):
+    past = tickets[i-3:i]
+    actual = tickets[i]
+    last.append(abs(actual - past[-1]))
+    rolling.append(abs(actual - mean(past)))
+print(round(mean(last), 2), round(mean(rolling), 2))</code></pre></div>
+  <h2 id="output">Read the result</h2><pre class="stdout" tabindex="0" aria-label="Expected output">4 2.33</pre>
+  <p>The three-day average misses by 2.33 tickets per day. Repeating the last count misses by four. Inspect more weeks before changing staffing.</p><p class="caution"><b>Limit</b> · A backtest describes historical error. A holiday or a new product release could change the pattern.</p>
+  <h2 id="try">Change the input</h2><p>Change the last count to 18. Does the same rule still win?</p><details><summary>Check your answer</summary><p>The rolling average still wins. Its average error falls to two tickets, while the last value misses by three.</p></details>
+  <p>Compare this exercise with the <a href="../../forecast/#lesson">Forecast field guide</a> for technical references, trade-offs and troubleshooting.</p>
+  <div class="next"><a href="../">← All lessons</a><a href="../simulation/">Next · Simulation →</a></div></article></div></main><footer><span>© 2026 Farooq Azam</span><a href="../../learn/">All lessons</a><a href="#main">Back to top ↑</a></footer></body></html>

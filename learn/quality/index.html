@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Quality Python lab | AXIOM Developer Guide</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Which parcel scans should be held before counting deliveries?"><link rel="canonical" href="https://axiom-intelligence-labs.github.io/learn/quality/">
+ <meta property="og:url" content="https://axiom-intelligence-labs.github.io/learn/quality/"><meta property="og:title" content="Quality Python lab"><meta property="og:description" content="Which parcel scans should be held before counting deliveries?">
+ <link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css"><script defer src="../../client.js"></script></head>
+ <body class="docs"><a href="#main" class="skip">Skip to content</a><header><a class="brand" href="../../"><img width="144" height="30" src="../../night.svg" alt="AXIOM home"></a>
+ <nav aria-label="Main"><a href="../../#tools">Tools</a><a href="../../#workflow">Workflow</a><a href="../../learn/">Developer Guide</a><a href="../../#access">Access</a></nav>
+ <a class="github" href="https://github.com/AXIOM-Intelligence-Labs">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" class="icon" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
+ <main id="main"><div class="trail"><a href="../">Developer Guide</a> / Analysis / Quality</div>
+  <div class="course"><aside><small>Lesson 09 / 16</small>
+  <a href="#problem">The problem</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Change the input</a>
+  <a href="../../quality/">Explore Quality ↗</a></aside>
+  <article><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg> Quality &nbsp; / &nbsp; Python lab</small><h1 id="problem">Which parcel scans should be held before counting deliveries?</h1>
+  <p class="sub">Data engineers validating a daily import</p><p>Four parcel IDs with weights in grams. One weight is missing, another is negative and an ID repeats. Keep the first occurrence of each ID and flag repeated IDs, absent weights and negative weights by row number.</p>
+  <h2 id="code">Run the example</h2>
+  <p>Save this as <code>quality_lab.py</code> and run <code>python quality_lab.py</code> in the same folder. Use Python 3.11. This standalone exercise illustrates the method with synthetic data. It does not call AXIOM.</p>
+  <div class="sample"><div><span>quality_lab.py</span><a download href="quality_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>rows = [(&quot;A&quot;, 90), (&quot;B&quot;, -4),
+        (&quot;A&quot;, 80), (&quot;C&quot;, None)]
+seen = set()
+for i, (parcel, grams) in enumerate(rows, 1):
+    if parcel in seen:
+        print(i, &quot;duplicate&quot;)
+    if grams is None:
+        print(i, &quot;missing&quot;)
+    elif grams &lt; 0:
+        print(i, &quot;negative&quot;)
+    seen.add(parcel)</code></pre></div>
+  <h2 id="output">Read the result</h2><pre class="stdout" tabindex="0" aria-label="Expected output">2 negative
+3 duplicate
+4 missing</pre>
+  <p>Row 1 clears all rules. Check the scale reading on row 2, the repeated ID on row 3 and the missing value on row 4.</p><p class="caution"><b>Limit</b> · These checks cannot determine the true weight. A duplicate may be a correction that deserves manual review.</p>
+  <h2 id="try">Change the input</h2><p>Replace the repeated parcel ID with D. Which rows still need review?</p><details><summary>Check your answer</summary><p>Rows 2 and 4 remain. The duplicate is resolved, but the weight issues are independent.</p></details>
+  <p>Compare this exercise with the <a href="../../quality/#lesson">Quality field guide</a> for technical references, trade-offs and troubleshooting.</p>
+  <div class="next"><a href="../">← All lessons</a><a href="../experiments/">Next · Experiments →</a></div></article></div></main><footer><span>© 2026 Farooq Azam</span><a href="../../learn/">All lessons</a><a href="#main">Back to top ↑</a></footer></body></html>

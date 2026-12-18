@@ -10,9 +10,11 @@ AXIOM is a collection of 16 Python tools for reviewing code, tracing evidence, a
 
 ## Explore the site
 
+[Developer Guide](learn/) include 16 downloadable Python exercises. They use the standard library and synthetic data.
+
 Compare the original, broken and repaired totals on the home page. Filter tools by task or search for a term like “queue”. Open any product to inspect an example and its limitations.
 
-The product repositories and installation guides are private during evaluation. If you already have access, start with the README in your product checkout. The public examples use synthetic data.
+The product repositories and installation guides are private during evaluation. The current offline kit was tested with Python 3.11 on 64-bit Windows. If you already have access, start with the README in your product checkout. The public examples use synthetic data.
 
 ## Preview locally
 

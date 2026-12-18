@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Repository Python lab | AXIOM Developer Guide</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Which pickup screens need review after a shipping API changes?"><link rel="canonical" href="https://axiom-intelligence-labs.github.io/learn/repository/">
+ <meta property="og:url" content="https://axiom-intelligence-labs.github.io/learn/repository/"><meta property="og:title" content="Repository Python lab"><meta property="og:description" content="Which pickup screens need review after a shipping API changes?">
+ <link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css"><script defer src="../../client.js"></script></head>
+ <body class="docs"><a href="#main" class="skip">Skip to content</a><header><a class="brand" href="../../"><img width="144" height="30" src="../../night.svg" alt="AXIOM home"></a>
+ <nav aria-label="Main"><a href="../../#tools">Tools</a><a href="../../#workflow">Workflow</a><a href="../../learn/">Developer Guide</a><a href="../../#access">Access</a></nav>
+ <a class="github" href="https://github.com/AXIOM-Intelligence-Labs">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" class="icon" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
+ <main id="main"><div class="trail"><a href="../">Developer Guide</a> / Code / Repository</div>
+  <div class="course"><aside><small>Lesson 01 / 16</small>
+  <a href="#problem">The problem</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Change the input</a>
+  <a href="../../repository/">Explore Repository ↗</a></aside>
+  <article><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12M18 6v2a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4 M3 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M15 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 20a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg> Repository &nbsp; / &nbsp; Python lab</small><h1 id="problem">Which pickup screens need review after a shipping API changes?</h1>
+  <p class="sub">Maintainers planning a Python interface change</p><p>Two screen modules and the name of a changed shipping module. Parse each import statement without executing the file. Flag screens that import directly from shipping.</p>
+  <h2 id="code">Run the example</h2>
+  <p>Save this as <code>repository_lab.py</code> and run <code>python repository_lab.py</code> in the same folder. Use Python 3.11. This standalone exercise illustrates the method with synthetic data. It does not call AXIOM.</p>
+  <div class="sample"><div><span>repository_lab.py</span><a download href="repository_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>import ast
+
+screens = {
+    &quot;pickup.py&quot;: &quot;from shipping import quote&quot;,
+    &quot;returns.py&quot;: &quot;from stock import reserve&quot;,
+}
+for name, source in screens.items():
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.ImportFrom):
+            if node.module == &quot;shipping&quot;:
+                print(name)</code></pre></div>
+  <h2 id="output">Read the result</h2><pre class="stdout" tabindex="0" aria-label="Expected output">pickup.py</pre>
+  <p>Only pickup.py imports from shipping. Start there and check whether the new argument breaks its calls.</p><p class="caution"><b>Limit</b> · This small scan handles from-imports only. Dynamic loading and indirect callers require separate review.</p>
+  <h2 id="try">Change the input</h2><p>Change the returns screen to import from shipping. Which files would you inspect?</p><details><summary>Check your answer</summary><p>Both pickup.py and returns.py now directly depend on shipping. Check how each uses the imported name.</p></details>
+  <p>Compare this exercise with the <a href="../../repository/#lesson">Repository field guide</a> for technical references, trade-offs and troubleshooting.</p>
+  <div class="next"><a href="../">← All lessons</a><a href="../testing/">Next · Testing →</a></div></article></div></main><footer><span>© 2026 Farooq Azam</span><a href="../../learn/">All lessons</a><a href="#main">Back to top ↑</a></footer></body></html>

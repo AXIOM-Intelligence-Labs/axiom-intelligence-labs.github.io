@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Telemetry Python lab | AXIOM Developer Guide</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Did a successful retry hide the slowest part of checkout?"><link rel="canonical" href="https://axiom-intelligence-labs.github.io/learn/telemetry/">
+ <meta property="og:url" content="https://axiom-intelligence-labs.github.io/learn/telemetry/"><meta property="og:title" content="Telemetry Python lab"><meta property="og:description" content="Did a successful retry hide the slowest part of checkout?">
+ <link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css"><script defer src="../../client.js"></script></head>
+ <body class="docs"><a href="#main" class="skip">Skip to content</a><header><a class="brand" href="../../"><img width="144" height="30" src="../../night.svg" alt="AXIOM home"></a>
+ <nav aria-label="Main"><a href="../../#tools">Tools</a><a href="../../#workflow">Workflow</a><a href="../../learn/">Developer Guide</a><a href="../../#access">Access</a></nav>
+ <a class="github" href="https://github.com/AXIOM-Intelligence-Labs">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" class="icon" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
+ <main id="main"><div class="trail"><a href="../">Developer Guide</a> / Operations / Telemetry</div>
+  <div class="course"><aside><small>Lesson 16 / 16</small>
+  <a href="#problem">The problem</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Change the input</a>
+  <a href="../../telemetry/">Explore Telemetry ↗</a></aside>
+  <article><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg> Telemetry &nbsp; / &nbsp; Python lab</small><h1 id="problem">Did a successful retry hide the slowest part of checkout?</h1>
+  <p class="sub">Developers investigating intermittent failures</p><p>Two attempts from one synthetic checkout with durations in milliseconds and no customer fields. Group attempts by their parent operation. Sum the recorded durations and isolate the time spent on failures.</p>
+  <h2 id="code">Run the example</h2>
+  <p>Save this as <code>telemetry_lab.py</code> and run <code>python telemetry_lab.py</code> in the same folder. Use Python 3.11. This standalone exercise illustrates the method with synthetic data. It does not call AXIOM.</p>
+  <div class="sample"><div><span>telemetry_lab.py</span><a download href="telemetry_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>spans = [
+    (&quot;checkout&quot;, &quot;failed&quot;, 80),
+    (&quot;checkout&quot;, &quot;ok&quot;, 20),
+]
+total = failed = 0
+for parent, status, ms in spans:
+    if parent == &quot;checkout&quot;:
+        total += ms
+        if status == &quot;failed&quot;:
+            failed += ms
+print(failed, &quot;of&quot;, total, &quot;ms&quot;)</code></pre></div>
+  <h2 id="output">Read the result</h2><pre class="stdout" tabindex="0" aria-label="Expected output">80 of 100 ms</pre>
+  <p>The failed attempt accounts for 80 of 100 recorded milliseconds. Looking only at the 20-millisecond success would hide most of the work.</p><p class="caution"><b>Limit</b> · Adding durations assumes sequential attempts. Parallel spans overlap, and gaps between retries can increase wall time.</p>
+  <h2 id="try">Change the input</h2><p>Change the failed attempt to 10 milliseconds. Does it still take most of the recorded time?</p><details><summary>Check your answer</summary><p>No. Failure time is now 10 of 30 milliseconds, or one third of the total.</p></details>
+  <p>Compare this exercise with the <a href="../../telemetry/#lesson">Telemetry field guide</a> for technical references, trade-offs and troubleshooting.</p>
+  <div class="next"><a href="../">← All lessons</a><a href="../repository/">Next · Repository →</a></div></article></div></main><footer><span>© 2026 Farooq Azam</span><a href="../../learn/">All lessons</a><a href="#main">Back to top ↑</a></footer></body></html>

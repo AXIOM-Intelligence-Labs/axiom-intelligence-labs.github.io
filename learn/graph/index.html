@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Graph Python lab | AXIOM Developer Guide</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Which dashboards could a renamed warehouse field affect?"><link rel="canonical" href="https://axiom-intelligence-labs.github.io/learn/graph/">
+ <meta property="og:url" content="https://axiom-intelligence-labs.github.io/learn/graph/"><meta property="og:title" content="Graph Python lab"><meta property="og:description" content="Which dashboards could a renamed warehouse field affect?">
+ <link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css"><script defer src="../../client.js"></script></head>
+ <body class="docs"><a href="#main" class="skip">Skip to content</a><header><a class="brand" href="../../"><img width="144" height="30" src="../../night.svg" alt="AXIOM home"></a>
+ <nav aria-label="Main"><a href="../../#tools">Tools</a><a href="../../#workflow">Workflow</a><a href="../../learn/">Developer Guide</a><a href="../../#access">Access</a></nav>
+ <a class="github" href="https://github.com/AXIOM-Intelligence-Labs">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" class="icon" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
+ <main id="main"><div class="trail"><a href="../">Developer Guide</a> / Knowledge / Graph</div>
+  <div class="course"><aside><small>Lesson 07 / 16</small>
+  <a href="#problem">The problem</a><a href="#code">Run the example</a><a href="#output">Read the result</a><a href="#try">Change the input</a>
+  <a href="../../graph/">Explore Graph ↗</a></aside>
+  <article><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0M8 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0M7 8l3 7m3 0 4-6M9 5h6"/></svg> Graph &nbsp; / &nbsp; Python lab</small><h1 id="problem">Which dashboards could a renamed warehouse field affect?</h1>
+  <p class="sub">Analytics engineers tracing downstream dependencies</p><p>A source field, a transformation and two dashboard links with evidence labels. Walk two edges from the field through the transformation. Keep the evidence label next to each downstream report.</p>
+  <h2 id="code">Run the example</h2>
+  <p>Save this as <code>graph_lab.py</code> and run <code>python graph_lab.py</code> in the same folder. Use Python 3.11. This standalone exercise illustrates the method with synthetic data. It does not call AXIOM.</p>
+  <div class="sample"><div><span>graph_lab.py</span><a download href="graph_lab.py">Download</a><button hidden type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Python example"><code>links = {
+    &quot;sku&quot;: [(&quot;daily&quot;, &quot;observed&quot;)],
+    &quot;daily&quot;: [(&quot;Sales&quot;, &quot;observed&quot;),
+              (&quot;Margin&quot;, &quot;inferred&quot;)],
+}
+for table, first in links[&quot;sku&quot;]:
+    for report, last in links[table]:
+        print(report, first, last)</code></pre></div>
+  <h2 id="output">Read the result</h2><pre class="stdout" tabindex="0" aria-label="Expected output">Sales observed observed
+Margin observed inferred</pre>
+  <p>Sales has an observed link. Margin follows an inferred link, so check its query before scheduling a migration.</p><p class="caution"><b>Limit</b> · The exercise stops after two edges and assumes all records are visible to the reader. A path cannot prove actual usage.</p>
+  <h2 id="try">Change the input</h2><p>Confirm the Margin query and change its link to observed. Does the list of dashboards grow?</p><details><summary>Check your answer</summary><p>No. The same two dashboards appear. The evidence supporting Margin is stronger.</p></details>
+  <p>Compare this exercise with the <a href="../../graph/#lesson">Graph field guide</a> for technical references, trade-offs and troubleshooting.</p>
+  <div class="next"><a href="../">← All lessons</a><a href="../data/">Next · Data →</a></div></article></div></main><footer><span>© 2026 Farooq Azam</span><a href="../../learn/">All lessons</a><a href="#main">Back to top ↑</a></footer></body></html>
